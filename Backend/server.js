@@ -1,9 +1,9 @@
-// Import Node.js tools
+// Import Node.js tools to create the server and read files
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 
-// Load the API key from the .env file
+// We're loading  the API key
 process.loadEnvFile(path.join(__dirname, "../.env"));
 const WEATHER_API_KEY = process.env.WEATHER_API_KEY;
 console.log("Weather API key loaded:", Boolean(WEATHER_API_KEY));
@@ -30,7 +30,7 @@ const dislikeMessagesFile = path.join(
   "dislike-messages.json",
 );
 
-// Load user data and weather data from the JSON files
+// Load data from the specefic JSON files
 const users = JSON.parse(fs.readFileSync(usersFile, "utf8"));
 const weather = JSON.parse(fs.readFileSync(weatherFile, "utf8"));
 const dislikeMessages = JSON.parse(
@@ -46,7 +46,7 @@ const authentication = new Authentication(userManager);
 // Define the server port
 const port = 3000;
 
-// Define content types for files that can be sent to the browser
+// Define content types can be sent to the browser
 const contentTypes = {
   ".html": "text/html",
   ".css": "text/css",
@@ -57,7 +57,7 @@ const contentTypes = {
   ".svg": "image/svg+xml",
 };
 
-// Create the actual HTTP server
+// Create the actual server
 const server = http.createServer(async (req, res) => {
   // Handle user registration
   if (req.method === "POST" && req.url === "/api/register") {
@@ -83,10 +83,8 @@ const server = http.createServer(async (req, res) => {
           return;
         }
 
-        // Convert the email address to lowercase
+        // Convert the email address to lowercase and to check if the email has a valid format
         userData.email = userData.email.toLowerCase();
-
-        // Check if the email has a valid format
         const emailPattern = /^\S+@\S+\.\S+$/;
 
         if (!emailPattern.test(userData.email)) {
@@ -516,7 +514,7 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    // Find the user associated with the login token
+    // Get the user ID associated with the login token
     const userId = authentication.getUserId(token);
     const user = userManager.findById(userId);
 
